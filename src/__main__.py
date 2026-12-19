@@ -10,7 +10,7 @@ import re
 import aiohttp
 from yaml import safe_load as load_yaml # yaml parsing
 
-__version__ = "1.8.0"
+__version__ = "1.8.1"
 
 # configure logging
 logger = logging.getLogger("flamebringer")  # get the logger for this script
@@ -36,6 +36,7 @@ logger.info('Token loaded')
 intents = discord.Intents.default() # we need default intents so the bot actually functions well
 intents.members = True # we also need members permission to calculate quorum, as that requires fetching the full member list of a role which needs the members intent
 intents.messages = True # we need this to read our own messages, annoyingly
+intents.message_content = True
 bot = discord.Bot(intents = intents)  # create a bot instance, with the previously set intents
 logger.debug("Bot object created")
 
