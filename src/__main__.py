@@ -119,7 +119,6 @@ async def on_message(message: discord.Message):
                 async with session.get(redirect_url) as response:
                     html = await response.text()
                     title_match = re.search(r"<title>([A-Za-z\s:]+)- Halls of Solaris<\/title>", html, re.IGNORECASE)
-                    logger.debug(title_match)
 
             if title_match is None:
                 logger.warning("Non-matching archive title despite no 404, falling back to no title")
