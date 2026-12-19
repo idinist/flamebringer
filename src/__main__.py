@@ -110,6 +110,7 @@ async def on_message(message: discord.Message):
                     if redirect_response.status == 404:
                         continue
                     redirect_html = await redirect_response.text() # this should be a redirect
+                    logger.debug(redirect_html)
                     redirect_url = "https://idinist.github.io/archiver/" + re.search(r"<meta http-equiv=\"refresh\" content=\"0; url=\.\.\/\.\.\/([A-Za-z\/\s]*)\">", redirect_html, re.IGNORECASE).group(1)
                 async with session.get(redirect_url) as response:
                     html = await response.text()
