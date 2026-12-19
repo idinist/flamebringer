@@ -10,7 +10,7 @@ import re
 import aiohttp
 from yaml import safe_load as load_yaml # yaml parsing
 
-__version__ = "1.8.1"
+__version__ = "1.8.2"
 
 # configure logging
 logger = logging.getLogger("flamebringer")  # get the logger for this script
