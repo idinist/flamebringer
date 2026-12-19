@@ -19,6 +19,7 @@ formatter = logging.Formatter("%(asctime)s - %(module)s - %(levelname)s - %(mess
 handler.setFormatter(formatter) # attach the formatter to the handler
 logger.addHandler(handler)  # attach the handler to the logger
 logger.setLevel(private.config["log_verbosity"]) # better hope that the config provided a valid number as we do no validation on this at all
+logger.info(f"Flamebringer {__version__}")
 logger.info("Logging started")
 
 # load token
