@@ -6,9 +6,11 @@ import discord  # py-cord: discord bot framework
 import validators # string validation
 import datetime # datetime handling
 import cogs.private as private
+import re
+import aiohttp
 from yaml import safe_load as load_yaml # yaml parsing
 
-__version__ = "1.7.0"
+__version__ = "1.8.0"
 
 # configure logging
 logger = logging.getLogger("flamebringer")  # get the logger for this script
@@ -35,6 +37,8 @@ intents.members = True # we also need members permission to calculate quorum, as
 intents.messages = True # we need this to read our own messages, annoyingly
 bot = discord.Bot(intents = intents)  # create a bot instance, with the previously set intents
 logger.debug("Bot object created")
+
+globalSession = aiohttp.ClientSession()
 
 # load cogs
 logger.info("Loading cogs...")
@@ -92,5 +96,24 @@ async def on_thread_update(before: discord.Thread, after: discord.Thread): # pin
                     embed = discord.Embed(title = "You have submitted your proposal into debate!", description = "You may motion your proposal to vote no sooner than 48 hours after the Flamewarden (or deputy) acknowledges the proposal.")
                     await after.send(content=f"<@&{"> <@&".join(map(str, private.config[after.guild.id]["fw_announcement_role_ids"]))}>", embed=embed)
                     logger.info("Debate ping sent")
+
+@bot.event
+async def on_message(message: discord.Message):
+    embeds = []
+    for prefix in ["HoS", "HCA", "DEC"]:
+        for match in re.finditer(rf"{prefix}#([0-9]+)", message.content, re.IGNORECASE):
+            url = f"https://idinist.github.io/archiver/id/{prefix}{match.group(0)}"
+
+            async with globalSession as session:
+                async with session.get(url) as response:
+                    html = await response.text()
+                    title = re.search(r"<title>([A-Za-z\s]+)- Halls of Solaris<\/title>", html, re.IGNORECASE)
+
+            embeds.append(discord.Embed(
+                    title=f"{prefix}{match.group(0)} | {title}",
+                    url=url
+                ))
+    if embeds:
+        await message.reply(embeds=embeds)
 
 bot.run(token)

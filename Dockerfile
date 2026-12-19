@@ -13,7 +13,7 @@ RUN wget -q -O /usr/local/bin/dumb-init https://github.com/Yelp/dumb-init/releas
 # copy requirements file
 COPY requirements.txt ./
 # install required dependencies
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip3 install --no-cache-dir -r requirements.txt
 
 # copy the source code
 COPY src ./src
