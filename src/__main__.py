@@ -117,6 +117,7 @@ async def on_message(message: discord.Message):
                     logger.debug(title_match)
 
             if title_match is None:
+                logger.error("Non-matching archive title despite no 404")
                 continue
 
             embeds.append(discord.Embed(
