@@ -54,8 +54,6 @@ for file in cogs: # for every file in the src directory
 # bot events
 @bot.event
 async def on_ready() -> None:
-    global globalSession
-    globalSession = aiohttp.ClientSession()
 
     activity = discord.Game("Warding the Flame...")
     status = discord.Status.online
@@ -102,12 +100,13 @@ async def on_thread_update(before: discord.Thread, after: discord.Thread): # pin
 
 @bot.event
 async def on_message(message: discord.Message):
+    logger.debug(f"Message received, content {message.content}")
     embeds = []
     for prefix in ["HoS", "HCA", "DEC"]:
         for match in re.finditer(rf"{prefix}#([0-9]+)", message.content, re.IGNORECASE):
             url = f"https://idinist.github.io/archiver/id/{prefix}{match.group(0)}"
-
-            async with globalSession as session:
+            logger.debug(url)
+            async with aiohttp.ClientSession() as session:
                 async with session.get(url) as response:
                     if response.status == 404:
                         continue
