@@ -10,7 +10,7 @@ import re
 import aiohttp
 from yaml import safe_load as load_yaml # yaml parsing
 
-__version__ = "1.8.3"
+__version__ = "1.8.5"
 
 # configure logging
 logger = logging.getLogger("flamebringer")  # get the logger for this script
@@ -118,7 +118,7 @@ async def on_message(message: discord.Message):
                     redirect_url = "https://idinist.github.io/archiver/" + redirect_url_match.group(1)
                 async with session.get(redirect_url) as response:
                     html = await response.text()
-                    title_match = re.search(r"<title>([A-Za-z\s:&'"]+)- Halls of Solaris<\/title>", html, re.IGNORECASE)
+                    title_match = re.search(r"<title>([A-Za-z\s:&'\"]+)- Halls of Solaris<\/title>", html, re.IGNORECASE)
 
             if title_match is None:
                 logger.warning("Non-matching archive title despite no 404, falling back to no title")
