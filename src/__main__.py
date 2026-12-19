@@ -101,11 +101,10 @@ async def on_thread_update(before: discord.Thread, after: discord.Thread): # pin
 
 @bot.event
 async def on_message(message: discord.Message):
-    logger.debug(f"Message received, content {message.content}")
     embeds = []
     for prefix in ["HoS", "HCA", "DEC"]:
-        for match in re.finditer(rf"{prefix}#([0-9]+)", message.content, re.IGNORECASE):
-            url = f"https://idinist.github.io/archiver/id/{prefix}{match.group(0)}"
+        for match in re.finditer(rf"(?:{prefix}#)([0-9]+)", message.content, re.IGNORECASE):
+            url = f"https://idinist.github.io/archiver/id/{prefix}{match.group(1)}"
             logger.debug(url)
             async with aiohttp.ClientSession() as session:
                 async with session.get(url) as response:
@@ -119,7 +118,7 @@ async def on_message(message: discord.Message):
                 continue
 
             embeds.append(discord.Embed(
-                    title=f"{prefix}{match.group(0)} | {title.group(0)}",
+                    title=f"{prefix}{match.group(1)} | {title.group(1)}",
                     url=url
                 ))
     if embeds:
