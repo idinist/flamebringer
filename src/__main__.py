@@ -110,18 +110,25 @@ async def on_message(message: discord.Message):
                     if redirect_response.status == 404:
                         continue
                     redirect_html = await redirect_response.text() # this should be a redirect
-                    redirect_url = "https://idinist.github.io/archiver/" + re.search(r"<meta http-equiv=\"refresh\" content=\"0; url=\.\.\/\.\.\/([A-Za-z\/\s_]*)\">", redirect_html, re.IGNORECASE).group(1)
+                    redirect_url_match = re.search(r"<meta http-equiv=\"refresh\" content=\"0; url=\.\.\/\.\.\/([A-Za-z\/\s_]*)\">", redirect_html, re.IGNORECASE)
+
+                    if redirect_url_match is None:
+                        logger.error("Non-matching redirect despite no 404")
+
+                    redirect_url = "https://idinist.github.io/archiver/" + redirect_url_match.group(1)
                 async with session.get(redirect_url) as response:
                     html = await response.text()
-                    title_match = re.search(r"<title>([A-Za-z\s]+)- Halls of Solaris<\/title>", html, re.IGNORECASE)
+                    title_match = re.search(r"<title>([A-Za-z\s:]+)- Halls of Solaris<\/title>", html, re.IGNORECASE)
                     logger.debug(title_match)
 
             if title_match is None:
-                logger.error("Non-matching archive title despite no 404")
-                continue
+                logger.warning("Non-matching archive title despite no 404, falling back to no title")
+                title = f"{prefix}#{match.group(1)}"
+            else:
+                title = f"{prefix}#{match.group(1)} | {title_match.group(1)}"
 
             embeds.append(discord.Embed(
-                    title=f"{prefix}#{match.group(1)} | {title_match.group(1)}",
+                    title=title,
                     url=url
                 ))
     if embeds:
