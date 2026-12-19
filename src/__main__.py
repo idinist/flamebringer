@@ -104,15 +104,17 @@ async def on_message(message: discord.Message):
     embeds = []
     for prefix in ["HoS", "HCA", "DEC"]:
         for match in re.finditer(rf"(?:{prefix}#)([0-9]+)", message.content, re.IGNORECASE):
-            url = f"https://idinist.github.io/archiver/id/{prefix}{match.group(1)}"
-            logger.debug(url)
+            url = f"https://idinist.github.io/archiver/id/{f"{prefix}{match.group(1)}".lower()}"
             async with aiohttp.ClientSession() as session:
                 async with session.get(url) as response:
+                    logger.debug(response.status)
                     if response.status == 404:
                         continue
 
                     html = await response.text()
+                    logger.debug(html)
                     title_match = re.search(r"<title>([A-Za-z\s]+)- Halls of Solaris<\/title>", html, re.IGNORECASE)
+                    logger.debug(title_match)
 
             if title_match is None:
                 continue
