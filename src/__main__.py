@@ -10,7 +10,7 @@ import re
 import aiohttp
 from yaml import safe_load as load_yaml # yaml parsing
 
-__version__ = "1.8.2"
+__version__ = "1.8.3"
 
 # configure logging
 logger = logging.getLogger("flamebringer")  # get the logger for this script
@@ -110,7 +110,6 @@ async def on_message(message: discord.Message):
                     if redirect_response.status == 404:
                         continue
                     redirect_html = await redirect_response.text() # this should be a redirect
-                    logger.debug(redirect_html)
                     redirect_url = "https://idinist.github.io/archiver/" + re.search(r"<meta http-equiv=\"refresh\" content=\"0; url=\.\.\/\.\.\/([A-Za-z\/\s_]*)\">", redirect_html, re.IGNORECASE).group(1)
                 async with session.get(redirect_url) as response:
                     html = await response.text()
