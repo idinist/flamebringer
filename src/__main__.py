@@ -121,7 +121,7 @@ async def on_message(message: discord.Message):
                 continue
 
             embeds.append(discord.Embed(
-                    title=f"{prefix}{match.group(1)} | {title_match.group(1)}",
+                    title=f"{prefix}#{match.group(1)} | {title_match.group(1)}",
                     url=url
                 ))
     if embeds:
