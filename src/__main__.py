@@ -107,9 +107,9 @@ async def on_message(message: discord.Message):
             url = f"https://idinist.github.io/archiver/id/{f"{prefix}{match.group(1)}".lower()}"
             async with aiohttp.ClientSession() as session:
                 async with session.get(url) as redirect_response:
-                    if response.status == 404:
+                    if redirect_response.status == 404:
                         continue
-                    html = await response.text() # this should be a redirect
+                    html = await redirect_response.text() # this should be a redirect
                     redirect_url = "https://idinist.github.io/archiver/" + re.search(r"<meta http-equiv=\"refresh\" content=\"0; url=\.\.\/\.\.\/([A-Za-z\/\s]*)\">", html, re.IGNORECASE)
                 async with session.get(redirect_url) as response:
                     title_match = re.search(r"<title>([A-Za-z\s]+)- Halls of Solaris<\/title>", html, re.IGNORECASE)
