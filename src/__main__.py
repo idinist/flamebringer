@@ -106,11 +106,17 @@ async def on_message(message: discord.Message):
 
             async with globalSession as session:
                 async with session.get(url) as response:
+                    if response.status == 404:
+                        continue
+
                     html = await response.text()
-                    title = re.search(r"<title>([A-Za-z\s]+)- Halls of Solaris<\/title>", html, re.IGNORECASE)
+                    title_match = re.search(r"<title>([A-Za-z\s]+)- Halls of Solaris<\/title>", html, re.IGNORECASE)
+
+            if title_match is None:
+                continue
 
             embeds.append(discord.Embed(
-                    title=f"{prefix}{match.group(0)} | {title}",
+                    title=f"{prefix}{match.group(0)} | {title.group(0)}",
                     url=url
                 ))
     if embeds:
