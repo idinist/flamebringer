@@ -39,8 +39,6 @@ intents.messages = True # we need this to read our own messages, annoyingly
 bot = discord.Bot(intents = intents)  # create a bot instance, with the previously set intents
 logger.debug("Bot object created")
 
-globalSession = aiohttp.ClientSession()
-
 # load cogs
 logger.info("Loading cogs...")
 cogs = [
@@ -56,9 +54,13 @@ for file in cogs: # for every file in the src directory
 # bot events
 @bot.event
 async def on_ready() -> None:
+    global globalSession
+    globalSession = aiohttp.ClientSession()
+
     activity = discord.Game("Warding the Flame...")
     status = discord.Status.online
     await bot.change_presence(activity=activity, status=status)
+
     logger.info("Bot started, ready for interaction")
 
 @bot.event
