@@ -10,7 +10,7 @@ import re
 import aiohttp
 from yaml import safe_load as load_yaml # yaml parsing
 
-__version__ = "1.8.4"
+__version__ = "1.8.6"
 __archive_site_url__ = "https://open-hall.github.io/"
 
 # configure logging
