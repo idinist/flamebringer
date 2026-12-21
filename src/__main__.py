@@ -11,6 +11,7 @@ import aiohttp
 from yaml import safe_load as load_yaml # yaml parsing
 
 __version__ = "1.8.3"
+__archive_site_url__ = "https://open-hall.github.io/"
 
 # configure logging
 logger = logging.getLogger("flamebringer")  # get the logger for this script
@@ -104,7 +105,7 @@ async def on_message(message: discord.Message):
     embeds = []
     for prefix in ["HoS", "HCA", "DEC"]:
         for match in re.finditer(rf"(?:{prefix}#)([0-9]+)", message.content, re.IGNORECASE):
-            url = f"https://idinist.github.io/archiver/id/{f"{prefix}{match.group(1)}".lower()}"
+            url = f"{__archive_site_url__}id/{f"{prefix}{match.group(1)}".lower()}"
             async with aiohttp.ClientSession() as session:
                 async with session.get(url) as redirect_response:
                     if redirect_response.status == 404:
@@ -115,7 +116,7 @@ async def on_message(message: discord.Message):
                     if redirect_url_match is None:
                         logger.error("Non-matching redirect despite no 404")
 
-                    redirect_url = "https://idinist.github.io/archiver/" + redirect_url_match.group(1)
+                    redirect_url = {__archive_site_url__} + redirect_url_match.group(1)
                 async with session.get(redirect_url) as response:
                     html = await response.text()
                     title_match = re.search(r"<title>([A-Za-z\s:]+)- Halls of Solaris<\/title>", html, re.IGNORECASE)
