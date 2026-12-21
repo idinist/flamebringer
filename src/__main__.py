@@ -116,7 +116,7 @@ async def on_message(message: discord.Message):
                     if redirect_url_match is None:
                         logger.error("Non-matching redirect despite no 404")
 
-                    redirect_url = {__archive_site_url__} + redirect_url_match.group(1)
+                    redirect_url = __archive_site_url__ + redirect_url_match.group(1)
                 async with session.get(redirect_url) as response:
                     html = await response.text()
                     title_match = re.search(r"<title>([A-Za-z\s:]+)- Halls of Solaris<\/title>", html, re.IGNORECASE)
