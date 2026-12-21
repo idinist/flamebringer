@@ -10,7 +10,7 @@ import re
 import aiohttp
 from yaml import safe_load as load_yaml # yaml parsing
 
-__version__ = "1.8.6"
+__version__ = "1.8.7"
 __archive_site_url__ = "https://open-hall.github.io/"
 
 # configure logging
@@ -129,7 +129,8 @@ async def on_message(message: discord.Message):
 
             embeds.append(discord.Embed(
                     title=title,
-                    url=url
+                    url=url,
+                    colour=0xff8c00
                 ))
     if embeds:
         await message.reply(embeds=embeds)
